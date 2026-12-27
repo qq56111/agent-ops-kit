@@ -19,7 +19,8 @@ accepted at this time.
 | Payment method | Credit card via Stripe (Payment Link). |
 | Payment timing | At sign-up, before the pilot starts. |
 | Delivery / service period | Starts on a date agreed after payment; runs for 2 weeks from the start date. Gate checks are answered within 4 business hours (Japan time, weekdays) as a guideline. |
-| Capacity | Five teams maximum; sign-up closes when capacity is reached. |
+| Sign-up status | Not open yet. Payment is not currently enabled and no payment is being accepted; the README will be updated when sign-up opens. |
+| Capacity | Five teams at a time, maximum; sign-up closes when capacity is reached. |
 | Refunds | Full refund if no gate check ever runs during the pilot period. Otherwise, because this is a human service already in progress, refunds are not offered after the first gate check has run, except where required by law. Approved refunds are returned to the original payment method via Stripe. |
 | Cancellation before start | Full refund if you cancel before the agreed start date and before any gate check has run. |
 | Other | The open-source tools in this repository are free under the MIT license; this disclosure covers only the paid pilot service. |
@@ -41,6 +42,7 @@ accepted at this time.
 | 支払方法 | クレジットカード（Stripe Payment Link）。 |
 | 支払時期 | 申込時（パイロット開始前）。 |
 | 提供時期 | 支払い後に合意した開始日から2週間。ゲート判定は日本時間の平日、受付から4営業時間以内を目安に回答します。 |
+| 申込受付状況 | まだ開始していません。現在は決済が有効化されておらず、支払いは受け付けていません。受付開始時にREADMEを更新します。 |
 | 申込期間・上限 | 同時5組まで。上限に達し次第、申込を締め切ります。 |
 | 返金条件 | パイロット期間中にゲート判定が1件も発生しなかった場合は全額返金します。初回のゲート判定実施後は、人手サービスの性質上、法令で必要な場合を除き返金は行いません。返金はStripe経由で元の支払方法へ戻します。 |
 | 開始前のキャンセル | 合意した開始日より前で、ゲート判定が未実施の場合は全額返金します。 |

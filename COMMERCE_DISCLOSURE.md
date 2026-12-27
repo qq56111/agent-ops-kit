@@ -6,6 +6,10 @@ This page is the commerce disclosure for the paid concierge pilot described
 in the README of this repository, as required for sellers in Japan under the
 Act on Specified Commercial Transactions.
 
+**Status: sign-up and payment are not open yet.** The terms below describe
+the pilot as it will be offered once sign-up opens; no payment is being
+accepted at this time.
+
 | Item | Detail |
 |---|---|
 | Seller | Sole proprietor in Japan. The seller's name, address, and phone number are omitted from this page and will be provided without delay by email upon request, before you decide to sign up. To request them, email the contact address below. |
@@ -24,6 +28,9 @@ Act on Specified Commercial Transactions.
 
 本ページは、本リポジトリのREADMEに記載する有料コンシェルジュ・パイロットに関する、
 特定商取引法に基づく表記です。
+
+**現在、申込・支払いの受付はまだ開始していません。** 以下は受付開始時に
+提供する内容の表記であり、現時点でお支払いを受け付けるものではありません。
 
 | 項目 | 内容 |
 |---|---|

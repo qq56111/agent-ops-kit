@@ -108,12 +108,15 @@ yours.
 ## Concierge pilot (2 weeks, US$29)
 
 The tools above are free and MIT-licensed. If you want the gate run for you
-on one real workflow, I'm opening a 2-week concierge pilot: we fix pass
+on one real workflow, I'm preparing a 2-week concierge pilot: we fix pass
 criteria up front, I check each deliverable before your next step runs, and
 only a pass releases the permission or payment for the next step. Up to 10
 gate checks, weekly audit report, full refund if no gate check ever runs.
 Five teams max.
-Prepay here: https://buy.stripe.com/8x2aEYb6gficdcd53B18c01
+**Sign-up is not open yet.** Payment is not currently enabled, so there is
+no checkout link here; this section will be updated when sign-up opens.
+Please do not try to pay through any older link you may have seen.
+To register interest or ask a question, email cdmeta0714@gmail.com.
 Commerce disclosure: [COMMERCE_DISCLOSURE.md](COMMERCE_DISCLOSURE.md)
 
 ---
@@ -168,9 +171,11 @@ LLM APIを一切呼ばない**。スクリプトで決められることはス�
 ### コンシェルジュ・パイロット（2週間、US$29）
 
 上記のツールはMITライセンスで無償です。実案件1工程について検収ゲートを
-人手で回す2週間のコンシェルジュ・パイロットを募集します。合格基準を
+人手で回す2週間のコンシェルジュ・パイロットを準備しています（申込受付はまだ開始していません）。合格基準を
 事前に固定し、次工程が走る前に成果物を検収し、通過したときだけ次工程の
 権限・決済を解放します。ゲート判定10件まで、週次監査レポート付き、
 判定が1件も発生しなければ全額返金、同時5組まで。
-申込（前払い）: https://buy.stripe.com/8x2aEYb6gficdcd53B18c01
+**申込受付はまだ開始していません。** 現在は決済が有効化されていないため、
+申込リンクは掲載していません。受付開始時にこの節を更新します。
+関心の登録やご質問は cdmeta0714@gmail.com へメールしてください。
 特定商取引法に基づく表記: [COMMERCE_DISCLOSURE.md](COMMERCE_DISCLOSURE.md)

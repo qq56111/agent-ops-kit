@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Ops Kit — Gate Demo</title>
+<style>
+:root{--bg:#0f1115;--card:#1a1e27;--text:#e8ebf2;--muted:#9aa3b5;--accent:#7c9cff;--ok:#3ecf8e;--bad:#ff6b6b;--warn:#ffb84d;--border:#2a3040}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
+main{max-width:880px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:28px;margin:0 0 8px}h2{font-size:20px;margin:36px 0 10px}
+.sub{color:var(--muted);margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin:16px 0}
+button{background:var(--accent);color:#0b0e14;border:0;border-radius:10px;padding:10px 18px;font-weight:600;cursor:pointer;font-size:15px}
+button:active{transform:scale(.97)}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.graph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+.node{border:2px solid var(--border);border-radius:12px;padding:10px 14px;font-size:14px;transition:all .4s}
+.node.run{border-color:var(--warn)}.node.pass{border-color:var(--ok)}.node.fail{border-color:var(--bad)}
+.arrow{color:var(--muted)}
+.lock{font-size:15px;padding:10px 14px;border-radius:12px;background:#12151d;border:1px dashed var(--border)}
+.lock.open{border-color:var(--ok);color:var(--ok)}.lock.closed{border-color:var(--bad);color:var(--bad)}
+.result{margin-top:12px;min-height:24px;font-size:15px}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:#12151d;border-radius:10px;padding:12px;white-space:pre-wrap;word-break:break-word}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.cols{grid-template-columns:1fr}}
+.label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px}
+.cta{text-align:center;padding:28px 20px}
+a.btn{display:inline-block;background:var(--ok);color:#06251a;font-weight:700;padding:12px 22px;border-radius:12px;text-decoration:none}
+.progress{height:8px;background:#12151d;border-radius:99px;overflow:hidden;margin:10px 0}
+.progress>div{height:100%;background:var(--accent);width:0;transition:width .5s}
+footer{color:var(--muted);font-size:13px;margin-top:40px}
+</style></head><body><main>
+<h1>Who is allowed to stop the next step?</h1>
+<p class="sub">A 3-minute interactive demo of the Agent Ops Kit control layer: state as a graph, exceptions as chat. No account, no backend — everything runs in this page.</p>
+<div class="progress"><div id="bar"></div></div>
+<p class="sub" id="progressText">Scenarios completed: 0 / 3</p>
+
+<h2>1. The report that quietly shrank</h2>
+<div class="card">
+<p>An agent finished a task and wrote a full report. A relay agent forwarded a summary. The next step (publishing) is locked until a gate checks the forwarded report against the original.</p>
+<div class="cols">
+<div><div class="label">Original report (excerpt)</div><div class="mono">Result: 16 items published, 0 failed.
+Details: item A ok, item B ok, item C ok,
+item D ok, item E ok, item F ok, item G ok,
+item H ok, item I ok, item J ok, item K ok,
+item L ok, item M ok, item N ok, item O ok,
+item P ok. Membership sweep: 0 missing.
+Next step: announce. Risk: none found.</div></div>
+<div><div class="label">Forwarded report</div><div class="mono">Done. 16 items published.</div></div>
+</div>
+<div class="graph"><span class="node pass">Worker</span><span class="arrow">→</span><span class="node run" id="n1">Report gate</span><span class="arrow">→</span><span class="node" id="n1b">Publish</span></div>
+<div class="lock closed" id="lock1">🔒 Next-step permission: locked</div>
+<p><button onclick="scenario1()">Run the gate check</button></p>
+<div class="result" id="r1"></div>
+</div>
+
+<h2>2. The notification that fired twice</h2>
+<div class="card">
+<p>A monitor wakes up, sees a change, and notifies. Then it wakes up again and sees the same change. A claim→done ledger decides whether the second wake-up is new work or a repeat.</p>
+<div class="mono" id="ledger">ledger: (empty)</div>
+<div class="graph"><span class="node run">Monitor</span><span class="arrow">→</span><span class="node" id="n2">Ledger</span><span class="arrow">→</span><span class="node" id="n2b">Notify</span></div>
+<p><button onclick="scenario2()">Fire the notification twice</button></p>
+<div class="result" id="r2"></div>
+</div>
+
+<h2>3. A pass releases the lock</h2>
+<div class="card">
+<p>Same gate, but this time the deliverable meets the criteria fixed up front: full report retained, checks listed, risks named. Only a pass releases the permission — and the payment — for the next step.</p>
+<div class="cols">
+<div><div class="label">Pass criteria (fixed up front)</div><div class="mono">- retention ≥ 1.0 (nothing dropped)
+- every item named with its result
+- failures and risks stated, or "none"</div></div>
+<div><div class="label">Deliverable</div><div class="mono">Result: 16 items published, 0 failed.
+Items A–P each verified, URLs recorded.
+Membership sweep: 0 missing.
+Failures: none. Risks: none found.</div></div>
+</div>
+<div class="graph"><span class="node pass">Worker</span><span class="arrow">→</span><span class="node run" id="n3">Report gate</span><span class="arrow">→</span><span class="node" id="n3b">Next step</span></div>
+<div class="lock closed" id="lock3">🔒 Permission + payment: locked</div>
+<p><button onclick="scenario3()">Run the gate check</button></p>
+<div class="result" id="r3"></div>
+</div>
+
+<div class="card cta">
+<h2 style="margin-top:0">Want this gate run on one real workflow?</h2>
+<p>The tools are free and MIT-licensed: <a href="https://github.com/qq56111/agent-ops-kit" style="color:var(--accent)">agent-ops-kit on GitHub</a>.</p>
+<p>Or run the human version: a 2-week concierge pilot. We fix pass criteria up front, each deliverable is checked before your next step runs, and only a pass releases the permission or payment. Up to 10 gate checks, weekly audit report, full refund if no gate check ever runs. Five teams max.</p>
+<p><a class="btn" href="https://buy.stripe.com/8x2aEYb6gficdcd53B18c01" onclick="cta()">Concierge pilot — US$29 prepaid</a></p>
+<p class="sub" id="ctaNote"></p>
+</div>
+
+<footer>Demo only: no data leaves this page. The real gate, ledger, and task-notes tools are in the repository, with tests you can run in about a minute.</footer>
+</main>
+<script>
+var done={};
+function mark(k){if(done[k])return;done[k]=1;var n=Object.keys(done).length;
+document.getElementById('bar').style.width=(n/3*100)+'%';
+document.getElementById('progressText').textContent='Scenarios completed: '+n+' / 3'+(n===3?' — demo complete. That is the whole idea: state as a graph, exceptions as chat.':'');}
+function scenario1(){
+document.getElementById('n1').className='node fail';
+document.getElementById('r1').innerHTML='<b style="color:var(--bad)">FAIL — retention 0.06.</b> The forwarded report dropped the item list, the sweep result, and the risk statement. Exception raised in chat: "report compressed in relay — resend in full." The publish step stays locked.';
+mark(1);}
+function scenario2(){
+document.getElementById('ledger').textContent='ledger:\n  monitor:change-42:notify  claimed → done\n  monitor:change-42:notify  duplicate → skipped';
+document.getElementById('n2').className='node pass';document.getElementById('n2b').className='node pass';
+document.getElementById('r2').innerHTML='<b style="color:var(--ok)">One notification sent, second wake-up skipped.</b> The ledger key matched a completed entry, so the repeat never reached you.';
+mark(2);}
+function scenario3(){
+document.getElementById('n3').className='node pass';document.getElementById('n3b').className='node pass';
+var l=document.getElementById('lock3');l.className='lock open';l.textContent='🔓 Permission + payment: released';
+document.getElementById('r3').innerHTML='<b style="color:var(--ok)">PASS — retention 1.0, criteria met.</b> The next step may run, and only now is its payment released.';
+mark(3);}
+function cta(){document.getElementById('ctaNote').textContent='Taking you to the secure Stripe checkout…';}
+</script></body></html>

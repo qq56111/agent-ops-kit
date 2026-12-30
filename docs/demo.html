@@ -29,7 +29,7 @@ a.btn{display:inline-block;background:var(--ok);color:#06251a;font-weight:700;pa
 footer{color:var(--muted);font-size:13px;margin-top:40px}
 </style></head><body><main>
 <h1>Who is allowed to stop the next step?</h1>
-<p class="sub">A 3-minute interactive demo of the Agent Ops Kit control layer: state as a graph, exceptions as chat. No account, no backend — everything runs in this page.</p>
+<p class="sub">A 3-minute interactive demo of the Agent Ops Kit control layer: state as a graph, exceptions as chat. No account needed — the scenarios run entirely in this page.</p>
 <div class="progress"><div id="bar"></div></div>
 <p class="sub" id="progressText">Scenarios completed: 0 / 3</p>
 
@@ -87,11 +87,55 @@ Failures: none. Risks: none found.</div></div>
 <p class="sub" id="ctaNote"></p>
 </div>
 
-<footer>Demo only: no analytics or tracking scripts. If you click the pilot link, a channel tag from this page URL (for example utm_source=hn) and how many scenarios you completed are passed to Stripe as client_reference_id so the source can be attributed. The real gate, ledger, and task-notes tools are in the repository, with tests you can run in about a minute.</footer>
+<footer>Demo only. This page sends anonymous aggregate counters (visit, scenario completion, CTA click) to the author's own Cloudflare Worker — no cookies, and no IP addresses or user agents are stored. The real gate, ledger, and task-notes tools are in the repository, with tests you can run in about a minute.</footer>
 </main>
 <script>
+var METRICS_URL = 'https://agent-ops-demo-metrics.cdmeta.workers.dev/e';
+
+function track(event) {
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var src = params.get('src');
+    if (!src) {
+      if (document.referrer) {
+        try {
+          var refHost = new URL(document.referrer).hostname;
+          if (refHost === 'news.ycombinator.com') {
+            src = 'hn';
+          } else if (refHost.indexOf('indiehackers.com') !== -1) {
+            src = 'ih';
+          } else if (refHost === 'github.com') {
+            src = 'github';
+          } else {
+            src = 'other';
+          }
+        } catch {
+          src = 'other';
+        }
+      } else {
+        src = 'direct';
+      }
+    }
+
+    var payload = JSON.stringify({ event: event, src: src });
+
+    if (navigator.sendBeacon) {
+      var blob = new Blob([payload], { type: 'text/plain' });
+      navigator.sendBeacon(METRICS_URL, blob);
+    } else if (window.fetch) {
+      fetch(METRICS_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        keepalive: true,
+        body: payload,
+      }).catch(function () {});
+    }
+  } catch (e) {}
+}
+
+track('visit');
 var done={};
-function mark(k){if(done[k])return;done[k]=1;var n=Object.keys(done).length;
+function mark(k){if(done[k])return;done[k]=1;track('scenario'+k);var n=Object.keys(done).length;if(n===3)track('complete');
 document.getElementById('bar').style.width=(n/3*100)+'%';
 document.getElementById('progressText').textContent='Scenarios completed: '+n+' / 3'+(n===3?' — demo complete. That is the whole idea: state as a graph, exceptions as chat.':'');}
 function scenario1(){
@@ -108,6 +152,5 @@ document.getElementById('n3').className='node pass';document.getElementById('n3b
 var l=document.getElementById('lock3');l.className='lock open';l.textContent='🔓 Permission + payment: released';
 document.getElementById('r3').innerHTML='<b style="color:var(--ok)">PASS — retention 1.0, criteria met.</b> The next step may run, and only now is its payment released.';
 mark(3);}
-function cta(){document.getElementById('ctaNote').textContent='Taking you to the secure Stripe checkout…';}
-(function(){var q=new URLSearchParams(location.search);var src=(q.get('utm_source')||q.get('src')||'direct').replace(/[^a-z0-9_-]/gi,'').slice(0,32)||'direct';var a=document.querySelector('a.btn');function tag(){var n=Object.keys(done).length;a.href='https://buy.stripe.com/8x2aEYb6gficdcd53B18c01?client_reference_id=demo_'+src+'_done'+n;}a.addEventListener('click',tag);tag();})();
+function cta(){track('cta');document.getElementById('ctaNote').textContent='Taking you to the secure Stripe checkout…';}
 </script></body></html>

@@ -87,7 +87,7 @@ Failures: none. Risks: none found.</div></div>
 <p class="sub" id="ctaNote"></p>
 </div>
 
-<footer>Demo only: no data leaves this page. The real gate, ledger, and task-notes tools are in the repository, with tests you can run in about a minute.</footer>
+<footer>Demo only: no analytics or tracking scripts. If you click the pilot link, a channel tag from this page URL (for example utm_source=hn) and how many scenarios you completed are passed to Stripe as client_reference_id so the source can be attributed. The real gate, ledger, and task-notes tools are in the repository, with tests you can run in about a minute.</footer>
 </main>
 <script>
 var done={};
@@ -109,4 +109,5 @@ var l=document.getElementById('lock3');l.className='lock open';l.textContent='�
 document.getElementById('r3').innerHTML='<b style="color:var(--ok)">PASS — retention 1.0, criteria met.</b> The next step may run, and only now is its payment released.';
 mark(3);}
 function cta(){document.getElementById('ctaNote').textContent='Taking you to the secure Stripe checkout…';}
+(function(){var q=new URLSearchParams(location.search);var src=(q.get('utm_source')||q.get('src')||'direct').replace(/[^a-z0-9_-]/gi,'').slice(0,32)||'direct';var a=document.querySelector('a.btn');function tag(){var n=Object.keys(done).length;a.href='https://buy.stripe.com/8x2aEYb6gficdcd53B18c01?client_reference_id=demo_'+src+'_done'+n;}a.addEventListener('click',tag);tag();})();
 </script></body></html>

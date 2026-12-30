@@ -22,7 +22,7 @@ or bloating its own context. It was not designed on a whiteboard;
 every part exists because the failure it prevents actually happened
 in daily unattended operation, and each part is still in use there.
 
-**▶ Try the interactive demo (3 minutes, no account):** https://cdn.statically.io/gh/qq56111/agent-ops-kit/main/docs/demo.html — report compression caught by the gate, a duplicate notification skipped by the ledger, and a pass releasing the next step's lock.
+**▶ Try the interactive demo (3 minutes, no account):** https://qq56111.github.io/agent-ops-kit/demo.html?src=github — report compression caught by the gate, a duplicate notification skipped by the ledger, and a pass releasing the next step's lock.
 
 ## The four failure modes it covers
 

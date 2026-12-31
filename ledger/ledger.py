@@ -14,7 +14,12 @@ Usage:
   ledger.py check <ledger.jsonl> <key>   # prints state
   ledger.py flag  <ledger.jsonl> <key>   # semantic-duplicate flag (record only)
 """
-import fcntl, json, sys
+import json, sys
+try:
+    import fcntl
+except ImportError:  # Windows
+    fcntl = None
+    import msvcrt
 from pathlib import Path
 
 def _load(p):
@@ -32,9 +37,16 @@ def _state(rows, key):
             state = r.get("state")
     return state
 
+def _lock(f):
+    if fcntl is not None:
+        fcntl.flock(f, fcntl.LOCK_EX)
+    else:
+        f.seek(0)
+        msvcrt.locking(f.fileno(), msvcrt.LK_LOCK, 1)
+
 def _append(p, key, state):
     with open(p, "a", encoding="utf-8") as f:
-        fcntl.flock(f, fcntl.LOCK_EX)
+        _lock(f)
         f.write(json.dumps({"key": key, "state": state}) + "\n")
 
 def main(argv):
@@ -43,7 +55,10 @@ def main(argv):
     cmd, path, key = argv[1], argv[2], argv[3]
     # Serialize claim check+append under one lock file.
     lock = open(path + ".lock", "a+")
-    fcntl.flock(lock, fcntl.LOCK_EX)
+    lock.seek(0, 2)
+    if lock.tell() == 0:
+        lock.write(" "); lock.flush()
+    _lock(lock)
     state = _state(_load(path), key)
     if cmd == "check":
         print(state or "absent"); return 0

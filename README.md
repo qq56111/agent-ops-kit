@@ -1,5 +1,7 @@
 # agent-ops-kit
 
+[![CI](https://github.com/qq56111/agent-ops-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/qq56111/agent-ops-kit/actions/workflows/ci.yml)
+
 **English** | [日本語](#日本語) — English first, Japanese below. / 英語を先に、日本語を後に併記しています。
 
 

@@ -29,7 +29,7 @@ in daily unattended operation, and each part is still in use there.
 | Part | The failure it prevents |
 |---|---|
 | `report_gate/` | **Silent compression.** A worker writes a detailed report; a relaying agent forwards a one-line summary; you decide on the summary. The gate enforces a 3-line head (summary / decision needed / recommendation) plus six detail slots, and a **retention check** (forwarded ÷ source ≥ 1.0) so detail cannot be dropped in transit. Folded (`<details>`) presentation keeps the chat readable — display folds, content doesn't. |
-| `ledger/` | **Double notification.** Two monitors see the same event; you get pinged twice — or worse, a "smart" dedupe swallows a genuinely new event. The ledger (`claim -> done`, flock) auto-skips **exact key matches only**; semantic duplicates are flagged for a human, never swallowed. Guard scripts decide; an agent wakes only when a condition is met, so quiet weeks cost zero tokens. |
+| `ledger/` | **Double notification.** Two monitors see the same event; you get pinged twice — or worse, a "smart" dedupe swallows a genuinely new event. The ledger (`claim -> done`, file-locked via `fcntl` on Unix / `msvcrt` on Windows) auto-skips **exact key matches only**; semantic duplicates are flagged for a human, never swallowed. Guard scripts decide; an agent wakes only when a condition is met, so quiet weeks cost zero tokens. |
 | `task_notes/` | **Repeated dead ends.** An agent hits a wall, the session ends, next week's agent hits the same wall. Notes record routes tried and dead ends with a cause class (permanent / transient / environment) — so a temporary rate limit is never mistaken for a permanent "impossible". Capped at 3 notes / ~300 tokens per bundle, and **never auto-promoted into standing rules**: observations stay observations until a human promotes them. |
 | `docs/adoption-vetting.md` | **Adoption by enthusiasm.** Every week brings a new tool, skill, or MCP server. The playbook — primary sources, relay & storage check, version pinning, clean-room comparison, staged limited trials — ends in one of three honest outcomes: adopt in stages, absorb only the *pattern* ("type absorption") and skip the dependency, or walk away. A skip is a successful outcome, not a failed adoption. |
 
@@ -44,8 +44,8 @@ python3 task_notes/guard.py notes.jsonl --state state.json  # exit 0 = new dead 
 ```
 
 Python 3.9+, standard library only. Nothing to install, no API keys,
-no accounts. Unix-like systems only (`fcntl`); Windows is not
-supported. Start with the report gate alone if that's your pain —
+no accounts. Linux, macOS, and Windows are supported — CI runs the
+test suite on all three (Python 3.11–3.13). Start with the report gate alone if that's your pain —
 each part works independently, and adopting one piece at a time is
 exactly how the kit itself recommends adopting things.
 

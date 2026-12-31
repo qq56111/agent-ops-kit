@@ -17,8 +17,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest, macos-14]
         python-version: ["3.11", "3.12", "3.13"]
+        exclude:
+          # macOS arm64 hosted runners are capacity-constrained and jobs
+          # were cancelled before acquiring a runner (2026-12-31).
+          # Keep one macOS job as the platform smoke test.
+          - os: macos-14
+            python-version: "3.11"
+          - os: macos-14
+            python-version: "3.13"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

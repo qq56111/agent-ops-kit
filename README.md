@@ -47,7 +47,7 @@ python3 task_notes/guard.py notes.jsonl --state state.json  # exit 0 = new dead 
 
 Python 3.9+, standard library only. Nothing to install, no API keys,
 no accounts. Linux, macOS, and Windows are supported — CI runs the
-test suite on all three (Python 3.11–3.13). Start with the report gate alone if that's your pain —
+test suite on all three (Python 3.11–3.13; macOS on 3.12). Start with the report gate alone if that's your pain —
 each part works independently, and adopting one piece at a time is
 exactly how the kit itself recommends adopting things.
 
